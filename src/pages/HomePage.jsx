@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {Header} from '../components/Header'
 import './HomePage.css'
+import { Link } from "react-router";
 
 export function HomePage() {
   return (
