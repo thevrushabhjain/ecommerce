@@ -9,6 +9,7 @@ import axios from 'axios';
 export function HomePage() {
 
   const [products,setProducts]=useState([]);
+  const [cart,setCart]=useState([]);
 
   useEffect(()=>{
     axios.get('http://localhost:3000/api/products')
@@ -17,10 +18,15 @@ export function HomePage() {
       })
   },[]);
 
+  
+  axios.get('http://localhost:3000/api/cart-items')
+    .then((response) => {
+      setCart(response.data)
+    })
     
   return (
     <>
-    <Header/>
+    <Header cart={cart}/>
     <link rel="icon" type="image/png" href="/images/icons/home-favicon.png" />
     <div className="home-page">
       <div className="products-grid">
