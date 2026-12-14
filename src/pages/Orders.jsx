@@ -1,27 +1,15 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Orders</title>
+import { useState } from 'react'
 
-    <!-- This code is needed for responsive design to work.
-      (Responsive design = make the website look good on
-      smaller screen sizes like a phone or a tablet). -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+import './Orders.css'
+import './header.css'
 
-    <!-- Load a font called Roboto from Google Fonts. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <!-- Here are the CSS files for this page. -->
-    <link rel="stylesheet" href="styles/shared/general.css">
-    <link rel="stylesheet" href="styles/shared/header.css">
-    <link rel="stylesheet" href="styles/pages/orders.css">
-  </head>
-  <body>
+export function Orders(){
+    return (
+    <>        
     <div class="header">
       <div class="left-section">
-        <a href="index.html" class="header-link">
+        <a href="/" class="header-link">
           <img class="logo"
             src="images/logo-white.png" />
           <img class="mobile-logo"
@@ -38,12 +26,12 @@
       </div>
 
       <div class="right-section">
-        <a class="orders-link header-link" href="orders.html">
+        <a class="orders-link header-link" href="/orders">
 
           <span class="orders-text">Orders</span>
         </a>
 
-        <a class="cart-link header-link" href="checkout.html">
+        <a class="cart-link header-link" href="/checkout">
           <img class="cart-icon" src="images/icons/cart-icon.png" />
           <div class="cart-quantity">3</div>
           <div class="cart-text">Cart</div>
@@ -97,7 +85,7 @@
             </div>
 
             <div class="product-actions">
-              <a href="tracking.html">
+              <a href="/tracking">
                 <button class="track-package-button button-secondary">
                   Track package
                 </button>
@@ -125,7 +113,7 @@
             </div>
 
             <div class="product-actions">
-              <a href="tracking.html">
+              <a href="/tracking">
                 <button class="track-package-button button-secondary">
                   Track package
                 </button>
@@ -176,7 +164,7 @@
             </div>
 
             <div class="product-actions">
-              <a href="tracking.html">
+              <a href="/tracking">
                 <button class="track-package-button button-secondary">
                   Track package
                 </button>
@@ -186,5 +174,6 @@
         </div>
       </div>
     </div>
-  </body>
-</html>
+    </>
+    );
+}
