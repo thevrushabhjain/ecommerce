@@ -4,11 +4,17 @@ import {Header} from '../components/Header';
 import './HomePage.css';
 import { Link } from "react-router";
 import { products } from "../../starting-code/data/products";
+import axios from 'axios';
+
 export function HomePage() {
+  axios.get('http://localhost:3000/api/products')
+    .then((response) => {
+      console.log(response.data);
+    })
+    
   return (
     <>
-
-      <Header/>
+    <Header/>
     <link rel="icon" type="image/png" href="/images/icons/home-favicon.png" />
     <div className="home-page">
       <div className="products-grid">
