@@ -1,3 +1,4 @@
+import buyAgainIcon from '../assets/images/icons/buy-again.png'
 import { useState } from 'react'
 
 import './Orders.css'
@@ -7,8 +8,10 @@ import { Link } from "react-router";
 
 export function Orders(){
     return (
-    <>        
+    <>
+    <link rel="icon" type="image/png" href="/images/icons/orders-favicon.png" />
     <Header />
+
     <div class="orders-page">
       <div class="page-title">Your Orders</div>
 
@@ -49,7 +52,7 @@ export function Orders(){
                 Quantity: 1
               </div>
               <button class="buy-again-button button-primary">
-                <img class="buy-again-icon" src="images/icons/buy-again.png" />
+                <img class="buy-again-icon" src={buyAgainIcon} />
                 <span class="buy-again-message">Add to Cart</span>
               </button>
             </div>
@@ -77,7 +80,7 @@ export function Orders(){
                 Quantity: 2
               </div>
               <button class="buy-again-button button-primary">
-                <img class="buy-again-icon" src="images/icons/buy-again.png" />
+                <img class="buy-again-icon" src={buyAgainIcon} />
                 <span class="buy-again-message">Add to Cart</span>
               </button>
             </div>
@@ -128,7 +131,7 @@ export function Orders(){
                 Quantity: 2
               </div>
               <button class="buy-again-button button-primary">
-                <img class="buy-again-icon" src="images/icons/buy-again.png" />
+                <img class="buy-again-icon" src={buyAgainIcon} />
                 <span class="buy-again-message">Add to Cart</span>
               </button>
             </div>

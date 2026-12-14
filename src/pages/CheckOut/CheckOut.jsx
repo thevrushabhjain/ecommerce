@@ -7,6 +7,7 @@ import { CheckOutHeader } from './CheckOutHeader';
 export function CheckOut(){
     return (
     <>        
+    <link rel="icon" type="image/png" href="/images/icons/cart-favicon.png" />
     <CheckOutHeader />
 
     <div className="checkout-page">

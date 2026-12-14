@@ -7,6 +7,8 @@ import { Link } from "react-router";
 export function Tracking(){
     return (
     <>        
+    <link rel="icon" type="image/png" href="/images/icons/tracking-favicon.png" />
+
     <Header />
 
     <div class="tracking-page">
