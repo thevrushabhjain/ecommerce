@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import './CheckoutPage.css'
+import './CheckOut.css'
 import './checkout-header.css'
 
 
