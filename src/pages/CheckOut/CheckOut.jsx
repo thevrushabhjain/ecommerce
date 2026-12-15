@@ -4,7 +4,7 @@ import './CheckOut.css'
 import { CheckOutHeader } from './CheckOutHeader';
 
 
-export function CheckOut(){
+export function CheckOut({cart}){
     return (
     <>        
     <link rel="icon" type="image/png" href="/images/icons/cart-favicon.png" />

@@ -9,11 +9,18 @@ import { Page404 } from './pages/Page404'
 
 
 function App() {
+  const [cart,setCart]=useState([]);
+  useEffect(()=>{
+    axios.get('http://localhost:3000/api/cart-items')
+      .then((response) => {
+        setCart(response.data)
+    })
+  })
   return (
     <>
     <Routes>
-      <Route index element={<HomePage />}></Route>
-      <Route path="checkout" element={< CheckOut />}></Route>
+      <Route index element={<HomePage cart={cart}/>}></Route>
+      <Route path="checkout" element={< CheckOut cart={cart}/>}></Route>
       <Route path= "orders" element={<Orders />}></Route>
       <Route path= "tracking" element={<Tracking />}></Route>
       <Route path= "*" element={<Page404 />}></Route>
