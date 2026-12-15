@@ -14,16 +14,22 @@ export function CheckOut({ cart, setCart }) {
   const [paymentSummary, setPaymentSummary] = useState(null);
 
   useEffect(() => {
-    axios
-      .get("/api/delivery-options?expand=estimatedDeliveryTime")
-      .then((response) => {
+    const fetchDeliveryOptions = async () => {
+      try {
+        const response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime");
         setDeliveryOptions(response.data);
-      })
-      .catch(() => setDeliveryError("Could not load delivery options."));
+      } catch {
+        setDeliveryError("Could not load delivery options.");
+      }
+    };
 
-    axios.get("/api/payment-summary").then((response) => {
+    const fetchPaymentSummary = async () => {
+      const response = await axios.get("/api/payment-summary");
       setPaymentSummary(response.data);
-    });
+    };
+
+    fetchDeliveryOptions();
+    fetchPaymentSummary();
   }, []);
 
   async function updateDeliveryOption(productId, deliveryOptionId) {

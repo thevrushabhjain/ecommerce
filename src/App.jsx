@@ -11,12 +11,14 @@ import { Page404 } from './pages/Page404'
 
 function App() {
   const [cart,setCart]=useState([]);
-  useEffect(()=>{
-    axios.get('http://localhost:3000/api/cart-items?expand=product')
-      .then((response) => {
-        setCart(response.data)
-    })
-  },[])
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get('http://localhost:3000/api/cart-items?expand=product');
+      setCart(response.data);
+    };
+
+    fetchData();
+  }, []);
   return (
     <>
     <Routes>

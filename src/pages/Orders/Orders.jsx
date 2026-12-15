@@ -1,4 +1,4 @@
-import buyAgainIcon from "../assets/images/icons/buy-again.png";
+import buyAgainIcon from "../../assets/images/icons/buy-again.png";
 import { useEffect, useState, Fragment } from "react";
 import "./Orders.css";
 import { Header } from "../../components/Header";
@@ -11,9 +11,12 @@ export function Orders({ cart }) {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
-    axios.get("/api/orders?expand=products").then((response) => {
+    const fetchData = async () => {
+      const response = await axios.get("/api/orders?expand=products");
       setOrders(response.data);
-    });
+    };
+
+    fetchData();
   }, []);
   return (
     <>
