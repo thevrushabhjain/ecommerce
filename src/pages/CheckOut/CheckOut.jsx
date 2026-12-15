@@ -5,16 +5,35 @@ import { CheckOutHeader } from "./CheckOutHeader";
 import { formatMoney } from "../../utils/money";
 import dayjs from 'dayjs';
 
-export function CheckOut({ cart }) {
-  const [deliveryOption, setDeliveryOption] = useState([]);
+export function CheckOut({ cart, setCart }) {
+  const [deliveryOptions, setDeliveryOptions] = useState([]);
+  const [savingDeliveryOption, setSavingDeliveryOption] = useState(false);
+  const [deliveryError, setDeliveryError] = useState("");
 
   useEffect(() => {
     axios
-      .get("api/delivery-options?expand=estimatedDeliveryTime")
+      .get("/api/delivery-options?expand=estimatedDeliveryTime")
       .then((response) => {
-        setDeliveryOption(response.data);
-      });
+        setDeliveryOptions(response.data);
+      })
+      .catch(() => setDeliveryError("Could not load delivery options."));
   }, []);
+
+  async function updateDeliveryOption(productId, deliveryOptionId) {
+    setSavingDeliveryOption(true);
+    setDeliveryError("");
+    try {
+      const { data } = await axios.put(`/api/cart-items/${productId}`, { deliveryOptionId });
+      setCart((items) => items.map((item) =>
+        item.productId === productId ? { ...item, deliveryOptionId: data.deliveryOptionId } : item
+      ));
+    } catch {
+      setDeliveryError("Could not save the delivery option. Please try again.");
+    } finally {
+      setSavingDeliveryOption(false);
+    }
+  }
+
   return (
     <>
       <link rel="icon" type="image/png" href="/images/icons/cart-favicon.png" />
@@ -25,11 +44,17 @@ export function CheckOut({ cart }) {
 
         <div className="checkout-grid">
           <div className="order-summary">
+            {deliveryError && <p role="alert">{deliveryError}</p>}
             {cart.map((cartItem) => {
+              const selectedOption = deliveryOptions.find(
+                (option) => option.id === cartItem.deliveryOptionId
+              );
               return (
                 <div key={cartItem.id} className="cart-item-container">
                   <div className="delivery-date">
-                    Delivery date: Tuesday, June 21
+                    Delivery date: {selectedOption
+                      ? dayjs(selectedOption.estimatedDeliveryTimeMs).format("dddd, MMMM D")
+                      : "Unavailable"}
                   </div>
 
                   <div className="cart-item-details-grid">
@@ -65,23 +90,23 @@ export function CheckOut({ cart }) {
                       <div className="delivery-options-title">
                         Choose a delivery option:
                       </div>
-                      {deliveryOption.map(() => {
-                        let priceString = 'FREE Shipping';
-
-                        if(deliveryOption.priceCents>0){
-                          priceString = `${formatMoney(deliveryOption.priceCents)} - Shipping`;
-                        }
+                      {deliveryOptions.map((option) => {
+                        const priceString = option.priceCents > 0
+                          ? `${formatMoney(option.priceCents)} - Shipping`
+                          : "FREE Shipping";
                         return (
-                          <div key={deliveryOption.id} className="delivery-option">
+                          <div key={option.id} className="delivery-option">
                             <input
                               type="radio"
-                              checked = {deliveryOption.id === cartItem.deliveryOptionId}
+                              checked={option.id === cartItem.deliveryOptionId}
+                              disabled={savingDeliveryOption}
+                              onChange={() => updateDeliveryOption(cartItem.productId, option.id)}
                               className="delivery-option-input"
                               name={`delivery-option-${cartItem.productId}`}
                             />
                             <div>
                               <div className="delivery-option-date">
-                                {dayjs(deliveryOption.estimatedDeliveryTimeMs).format('dddd,MMMM D')}
+                                {dayjs(option.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
                               </div>
                               <div className="delivery-option-price">
                                 {priceString}
