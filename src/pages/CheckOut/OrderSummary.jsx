@@ -1,6 +1,7 @@
 import "./CheckOut.css";
 import { formatMoney } from "../../utils/money";
 import dayjs from "dayjs";
+import { DeliveryDate } from "./DeliveryDate";
 
 export function OrderSummary({
   cart,
@@ -14,19 +15,12 @@ export function OrderSummary({
       <div className="order-summary">
         {deliveryError && <p role="alert">{deliveryError}</p>}
         {cart.map((cartItem) => {
-          const selectedOption = deliveryOptions.find(
-            (option) => option.id === cartItem.deliveryOptionId,
-          );
           return (
             <div key={cartItem.id} className="cart-item-container">
-              <div className="delivery-date">
-                Delivery date:{" "}
-                {selectedOption
-                  ? dayjs(selectedOption.estimatedDeliveryTimeMs).format(
-                      "dddd, MMMM D",
-                    )
-                  : "Unavailable"}
-              </div>
+              <DeliveryDate
+                cartItem={cartItem}
+                deliveryOptions={deliveryOptions}
+              />
 
               <div className="cart-item-details-grid">
                 <img className="product-image" src={cartItem.product.image} />
