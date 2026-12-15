@@ -3,12 +3,13 @@ import axios from "axios";
 import "./CheckOut.css";
 import { CheckOutHeader } from "./CheckOutHeader";
 import { formatMoney } from "../../utils/money";
-import dayjs from 'dayjs';
+import dayjs from "dayjs";
 
 export function CheckOut({ cart, setCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [savingDeliveryOption, setSavingDeliveryOption] = useState(false);
   const [deliveryError, setDeliveryError] = useState("");
+  const [paymentSummary, setPaymentSummary] = useState(null);
 
   useEffect(() => {
     axios
@@ -17,16 +18,26 @@ export function CheckOut({ cart, setCart }) {
         setDeliveryOptions(response.data);
       })
       .catch(() => setDeliveryError("Could not load delivery options."));
+
+    axios.get("/api/payment-summary").then((response) => {
+      setPaymentSummary(response.data);
+    });
   }, []);
 
   async function updateDeliveryOption(productId, deliveryOptionId) {
     setSavingDeliveryOption(true);
     setDeliveryError("");
     try {
-      const { data } = await axios.put(`/api/cart-items/${productId}`, { deliveryOptionId });
-      setCart((items) => items.map((item) =>
-        item.productId === productId ? { ...item, deliveryOptionId: data.deliveryOptionId } : item
-      ));
+      const { data } = await axios.put(`/api/cart-items/${productId}`, {
+        deliveryOptionId,
+      });
+      setCart((items) =>
+        items.map((item) =>
+          item.productId === productId
+            ? { ...item, deliveryOptionId: data.deliveryOptionId }
+            : item,
+        ),
+      );
     } catch {
       setDeliveryError("Could not save the delivery option. Please try again.");
     } finally {
@@ -47,13 +58,16 @@ export function CheckOut({ cart, setCart }) {
             {deliveryError && <p role="alert">{deliveryError}</p>}
             {cart.map((cartItem) => {
               const selectedOption = deliveryOptions.find(
-                (option) => option.id === cartItem.deliveryOptionId
+                (option) => option.id === cartItem.deliveryOptionId,
               );
               return (
                 <div key={cartItem.id} className="cart-item-container">
                   <div className="delivery-date">
-                    Delivery date: {selectedOption
-                      ? dayjs(selectedOption.estimatedDeliveryTimeMs).format("dddd, MMMM D")
+                    Delivery date:{" "}
+                    {selectedOption
+                      ? dayjs(selectedOption.estimatedDeliveryTimeMs).format(
+                          "dddd, MMMM D",
+                        )
                       : "Unavailable"}
                   </div>
 
@@ -91,22 +105,30 @@ export function CheckOut({ cart, setCart }) {
                         Choose a delivery option:
                       </div>
                       {deliveryOptions.map((option) => {
-                        const priceString = option.priceCents > 0
-                          ? `${formatMoney(option.priceCents)} - Shipping`
-                          : "FREE Shipping";
+                        const priceString =
+                          option.priceCents > 0
+                            ? `${formatMoney(option.priceCents)} - Shipping`
+                            : "FREE Shipping";
                         return (
                           <div key={option.id} className="delivery-option">
                             <input
                               type="radio"
                               checked={option.id === cartItem.deliveryOptionId}
                               disabled={savingDeliveryOption}
-                              onChange={() => updateDeliveryOption(cartItem.productId, option.id)}
+                              onChange={() =>
+                                updateDeliveryOption(
+                                  cartItem.productId,
+                                  option.id,
+                                )
+                              }
                               className="delivery-option-input"
                               name={`delivery-option-${cartItem.productId}`}
                             />
                             <div>
                               <div className="delivery-option-date">
-                                {dayjs(option.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
+                                {dayjs(option.estimatedDeliveryTimeMs).format(
+                                  "dddd, MMMM D",
+                                )}
                               </div>
                               <div className="delivery-option-price">
                                 {priceString}
@@ -125,34 +147,48 @@ export function CheckOut({ cart, setCart }) {
           <div className="payment-summary">
             <div className="payment-summary-title">Payment Summary</div>
 
-            <div className="payment-summary-row">
-              <div>Items (3):</div>
-              <div className="payment-summary-money">$42.75</div>
-            </div>
+            {paymentSummary && (
+              <>
+                <div className="payment-summary-row">
+                  <div>Items ({paymentSummary.totalItems}):</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.productCostCents)}
+                  </div>
+                </div>
 
-            <div className="payment-summary-row">
-              <div>Shipping &amp; handling:</div>
-              <div className="payment-summary-money">$4.99</div>
-            </div>
+                <div className="payment-summary-row">
+                  <div>Shipping &amp; handling:</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.shippingCostCents)}
+                  </div>
+                </div>
 
-            <div className="payment-summary-row subtotal-row">
-              <div>Total before tax:</div>
-              <div className="payment-summary-money">$47.74</div>
-            </div>
+                <div className="payment-summary-row subtotal-row">
+                  <div>Total before tax:</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.totalCostBeforeTaxCents)}
+                  </div>
+                </div>
 
-            <div className="payment-summary-row">
-              <div>Estimated tax (10%):</div>
-              <div className="payment-summary-money">$4.77</div>
-            </div>
+                <div className="payment-summary-row">
+                  <div>Estimated tax (10%):</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.taxCents)}
+                  </div>
+                </div>
 
-            <div className="payment-summary-row total-row">
-              <div>Order total:</div>
-              <div className="payment-summary-money">$52.51</div>
-            </div>
+                <div className="payment-summary-row total-row">
+                  <div>Order total:</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.totalCostCents)}
+                  </div>
+                </div>
 
-            <button className="place-order-button button-primary">
-              Place your order
-            </button>
+                <button className="place-order-button button-primary">
+                  Place your order
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
