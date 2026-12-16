@@ -2,7 +2,7 @@ import "./CheckOut.css";
 import { formatMoney } from "../../utils/money";
 import dayjs from "dayjs";
 
-export function PaymentSummary({paymentSummary}) {
+export function PaymentSummary({ paymentSummary }) {
   return (
     <div className="payment-summary">
       <div className="payment-summary-title">Payment Summary</div>
