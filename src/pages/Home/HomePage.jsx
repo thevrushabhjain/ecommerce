@@ -24,7 +24,7 @@ export function HomePage({cart}) {
   return (
     <>
     <Header cart={cart}/>
-    <link rel="icon" type="image/png" href="/images/icons/home-favicon.png" />
+    <link rel="icon" type="image/png" href="/favicons/home-favicon.png" />
     <div className="home-page">
     <ProductsGrid products={products}/>
     </div>

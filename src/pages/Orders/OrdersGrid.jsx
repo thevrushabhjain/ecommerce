@@ -7,7 +7,7 @@ export function OrdersGrid({ orders }) {
       {orders.map((order) => (
         <div key={order.id} className="order-container">
           <OrderHeader order={order} />
-          <OrderDetailsGrid products={order.products} />
+          <OrderDetailsGrid order={order} products={order.products} />
         </div>
       ))}
     </div>

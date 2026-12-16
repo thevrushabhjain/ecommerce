@@ -20,7 +20,7 @@ export function Orders({ cart }) {
       <link
         rel="icon"
         type="image/png"
-        href="/images/icons/orders-favicon.png"
+        href="/favicons/orders-favicon.png"
       />
       <Header cart={cart} />
 

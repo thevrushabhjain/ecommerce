@@ -55,7 +55,7 @@ export function CheckOut({ cart, setCart }) {
 
   return (
     <>
-      <link rel="icon" type="image/png" href="/images/icons/cart-favicon.png" />
+      <link rel="icon" type="image/png" href="/favicons/cart-favicon.png" />
       <CheckOutHeader cart={cart} />
 
       <div className="checkout-page">
