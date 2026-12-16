@@ -1,0 +1,51 @@
+﻿import axios from "axios";
+import dayjs from "dayjs";
+import { formatMoney } from "../../utils/money";
+
+export function DeliveryOption({
+  option,
+  cartItem,
+  savingDeliveryOption,
+  setSavingDeliveryOption,
+  setDeliveryError,
+  loadCart,
+}) {
+  const priceString = option.priceCents > 0
+    ? `${formatMoney(option.priceCents)} - Shipping`
+    : "FREE Shipping";
+
+  async function updateDeliveryOption() {
+    setSavingDeliveryOption(true);
+    setDeliveryError("");
+
+    try {
+      await axios.put(`/api/cart-items/${cartItem.productId}`, {
+        deliveryOptionId: option.id,
+      });
+      await loadCart();
+    } catch {
+      setDeliveryError("Could not update the delivery option. Please try again.");
+    } finally {
+      setSavingDeliveryOption(false);
+    }
+  }
+
+  return (
+    <div className="delivery-option">
+      <input
+        type="radio"
+        checked={option.id === cartItem.deliveryOptionId}
+        disabled={savingDeliveryOption}
+        onChange={updateDeliveryOption}
+        className="delivery-option-input"
+        name={`delivery-option-${cartItem.productId}`}
+      />
+      <div>
+        <div className="delivery-option-date">
+          {dayjs(option.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
+        </div>
+        <div className="delivery-option-price">{priceString}</div>
+      </div>
+    </div>
+  );
+}

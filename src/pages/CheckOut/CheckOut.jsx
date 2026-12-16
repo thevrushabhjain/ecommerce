@@ -2,12 +2,10 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./CheckOut.css";
 import { CheckOutHeader } from "./CheckOutHeader";
-import { formatMoney } from "../../utils/money";
-import dayjs from "dayjs";
 import { OrderSummary } from "./OrderSummary";
 import { PaymentSummary } from "./PaymentSummary";
 
-export function CheckOut({ cart, setCart }) {
+export function CheckOut({ cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [savingDeliveryOption, setSavingDeliveryOption] = useState(false);
   const [deliveryError, setDeliveryError] = useState("");
@@ -32,27 +30,6 @@ export function CheckOut({ cart, setCart }) {
     fetchPaymentSummary();
   }, []);
 
-  async function updateDeliveryOption(productId, deliveryOptionId) {
-    setSavingDeliveryOption(true);
-    setDeliveryError("");
-    try {
-      const { data } = await axios.put(`/api/cart-items/${productId}`, {
-        deliveryOptionId,
-      });
-      setCart((items) =>
-        items.map((item) =>
-          item.productId === productId
-            ? { ...item, deliveryOptionId: data.deliveryOptionId }
-            : item,
-        ),
-      );
-    } catch {
-      setDeliveryError("Could not save the delivery option. Please try again.");
-    } finally {
-      setSavingDeliveryOption(false);
-    }
-  }
-
   return (
     <>
       <link rel="icon" type="image/png" href="/favicons/cart-favicon.png" />
@@ -67,7 +44,9 @@ export function CheckOut({ cart, setCart }) {
             deliveryError={deliveryError}
             deliveryOptions={deliveryOptions}
             savingDeliveryOption={savingDeliveryOption}
-            updateDeliveryOption={updateDeliveryOption}
+            setSavingDeliveryOption={setSavingDeliveryOption}
+            setDeliveryError={setDeliveryError}
+            loadCart={loadCart}
           />
 
           <PaymentSummary paymentSummary={paymentSummary} />
