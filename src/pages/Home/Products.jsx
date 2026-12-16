@@ -2,18 +2,29 @@ import checkmark from "../../assets/images/icons/checkmark.png";
 import "./HomePage.css";
 import { formatMoney } from "../../utils/money";
 import axios from "axios";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Products({ product, loadCart }) {
   const [quantity, setQuantity] = useState(1);
+  const [showAdded, setShowAdded] = useState(false);
+  const addedTimeout = useRef(null);
+
+  useEffect(() => {
+    return () => clearTimeout(addedTimeout.current);
+  }, []);
 
   const AddToCart = async () => {
     await axios.post("/api/cart-items", {
       productId: product.id,
       quantity: quantity,
     });
+    setShowAdded(true);
+    clearTimeout(addedTimeout.current);
+    addedTimeout.current = setTimeout(() => setShowAdded(false), 2000);
     await loadCart();
   };
+
+
 
   const selectQuantity = (event) => {
     const quantitySelected = Number(event.target.value);
@@ -57,7 +68,7 @@ export function Products({ product, loadCart }) {
 
       <div className="product-spacer"></div>
 
-      <div className="added-to-cart">
+      <div className="added-to-cart" style={{ opacity: showAdded ? 1 : 0 }}>
         <img src={checkmark} />
         Added
       </div>

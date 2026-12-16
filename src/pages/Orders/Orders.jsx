@@ -4,7 +4,7 @@ import { OrdersGrid } from "./OrdersGrid";
 import { Header } from "../../components/Header";
 import axios from "axios";
 
-export function Orders({ cart }) {
+export function Orders({ cart, loadCart }) {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export function Orders({ cart }) {
       <div className="orders-page">
         <div className="page-title">Your Orders</div>
 
-        <OrdersGrid orders={orders} />
+        <OrdersGrid orders={orders} loadCart={loadCart}/>
       </div>
     </>
   );

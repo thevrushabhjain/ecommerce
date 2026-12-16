@@ -20,12 +20,15 @@ export function CheckOut({ cart, loadCart }) {
       }
     };
 
+    fetchDeliveryOptions();
+  }, []);
+
+  useEffect(() => {
     const fetchPaymentSummary = async () => {
       const response = await axios.get("/api/payment-summary");
       setPaymentSummary(response.data);
     };
 
-    fetchDeliveryOptions();
     fetchPaymentSummary();
   }, [cart]);
 

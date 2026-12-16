@@ -27,7 +27,7 @@ function App() {
           path="checkout"
           element={<CheckOut cart={cart} loadCart={loadCart} />}
         ></Route>
-        <Route path="orders" element={<Orders cart={cart} />}></Route>
+        <Route path="orders" element={<Orders cart={cart} loadCart={loadCart} />}></Route>
         <Route
           path="tracking/:orderId/:productId"
           element={<Tracking cart={cart} />}

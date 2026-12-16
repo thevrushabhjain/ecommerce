@@ -2,7 +2,7 @@ import checkmark from '../../assets/images/icons/checkmark.png';
 import { useEffect, useState } from 'react';
 import {Header} from '../../components/Header';
 import './HomePage.css';
-import { Link } from "react-router";
+import { useSearchParams } from "react-router";
 import axios from 'axios';
 import { formatMoney } from '../../utils/money';
 import { ProductsGrid } from './ProductsGrid';
@@ -10,15 +10,24 @@ import { ProductsGrid } from './ProductsGrid';
 export function HomePage({cart, loadCart}) {
 
   const [products,setProducts]=useState([]);
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get("search");
 
   useEffect(() => {
+    let active = true;
+
     const fetchData = async () => {
-      const response = await axios.get('http://localhost:3000/api/products');
-      setProducts(response.data);
+      const response = await axios.get("/api/products", {
+        params: search ? { search } : {},
+      });
+      if (active) setProducts(response.data);
     };
 
     fetchData();
-  }, []);
+    return () => {
+      active = false;
+    };
+  }, [search]);
 
     
   return (
