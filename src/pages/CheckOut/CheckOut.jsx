@@ -7,7 +7,6 @@ import { PaymentSummary } from "./PaymentSummary";
 
 export function CheckOut({ cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
-  const [savingDeliveryOption, setSavingDeliveryOption] = useState(false);
   const [deliveryError, setDeliveryError] = useState("");
   const [paymentSummary, setPaymentSummary] = useState(null);
 
@@ -43,9 +42,6 @@ export function CheckOut({ cart, loadCart }) {
             cart={cart}
             deliveryError={deliveryError}
             deliveryOptions={deliveryOptions}
-            savingDeliveryOption={savingDeliveryOption}
-            setSavingDeliveryOption={setSavingDeliveryOption}
-            setDeliveryError={setDeliveryError}
             loadCart={loadCart}
           />
 

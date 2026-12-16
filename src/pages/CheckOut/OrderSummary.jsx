@@ -7,9 +7,6 @@ export function OrderSummary({
   cart,
   deliveryError,
   deliveryOptions,
-  savingDeliveryOption,
-  setSavingDeliveryOption,
-  setDeliveryError,
   loadCart,
 }) {
   return (
@@ -36,9 +33,6 @@ export function OrderSummary({
                       key={option.id}
                       option={option}
                       cartItem={cartItem}
-                      savingDeliveryOption={savingDeliveryOption}
-                      setSavingDeliveryOption={setSavingDeliveryOption}
-                      setDeliveryError={setDeliveryError}
                       loadCart={loadCart}
                     />
                   ))}

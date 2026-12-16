@@ -1,15 +1,11 @@
-﻿import axios from "axios";
+﻿import { useState } from "react";
+import axios from "axios";
 import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 
-export function DeliveryOption({
-  option,
-  cartItem,
-  savingDeliveryOption,
-  setSavingDeliveryOption,
-  setDeliveryError,
-  loadCart,
-}) {
+export function DeliveryOption({ option, cartItem, loadCart }) {
+  const [savingDeliveryOption, setSavingDeliveryOption] = useState(false);
+  const [deliveryError, setDeliveryError] = useState("");
   const priceString = option.priceCents > 0
     ? `${formatMoney(option.priceCents)} - Shipping`
     : "FREE Shipping";
@@ -45,6 +41,7 @@ export function DeliveryOption({
           {dayjs(option.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
         </div>
         <div className="delivery-option-price">{priceString}</div>
+        {deliveryError && <p role="alert">{deliveryError}</p>}
       </div>
     </div>
   );
