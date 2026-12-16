@@ -27,7 +27,7 @@ export function CheckOut({ cart, loadCart }) {
 
     fetchDeliveryOptions();
     fetchPaymentSummary();
-  }, []);
+  }, [cart]);
 
   return (
     <>

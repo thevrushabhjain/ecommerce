@@ -151,6 +151,14 @@
   cursor: pointer;
 }
 
+.checkout-page .delivery-option-label {
+  cursor: pointer;
+}
+
+.checkout-page .delivery-option-label span {
+  display: block;
+}
+
 .checkout-page .delivery-option-date {
 
   font-weight: 500;

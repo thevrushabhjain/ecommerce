@@ -1,9 +1,10 @@
-﻿import { useState } from "react";
+﻿import { useId, useState } from "react";
 import axios from "axios";
 import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 
 export function DeliveryOption({ option, cartItem, loadCart }) {
+  const inputId = useId();
   const [savingDeliveryOption, setSavingDeliveryOption] = useState(false);
   const [deliveryError, setDeliveryError] = useState("");
   const priceString = option.priceCents > 0
@@ -29,6 +30,7 @@ export function DeliveryOption({ option, cartItem, loadCart }) {
   return (
     <div className="delivery-option">
       <input
+        id={inputId}
         type="radio"
         checked={option.id === cartItem.deliveryOptionId}
         disabled={savingDeliveryOption}
@@ -37,10 +39,12 @@ export function DeliveryOption({ option, cartItem, loadCart }) {
         name={`delivery-option-${cartItem.productId}`}
       />
       <div>
-        <div className="delivery-option-date">
-          {dayjs(option.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
-        </div>
-        <div className="delivery-option-price">{priceString}</div>
+        <label htmlFor={inputId} className="delivery-option-label">
+          <span className="delivery-option-date">
+            {dayjs(option.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
+          </span>
+          <span className="delivery-option-price">{priceString}</span>
+        </label>
         {deliveryError && <p role="alert">{deliveryError}</p>}
       </div>
     </div>
